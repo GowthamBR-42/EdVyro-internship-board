@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search and filter internship opportunities.">
+  <title>Internships | Tarang Learning Collective</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to internships</a>
+
+  <header class="site-header">
+    <div class="header-content">
+      <p class="org">TARANG LEARNING COLLECTIVE</p>
+      <h1>Find Your Next <span>Opportunity.</span></h1>
+      <p class="lead">Explore internships, discover your interests, and take the next step in your career.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters-section" aria-label="Internship search">
+      <form class="filters" role="search" aria-label="Filter internships" novalidate>
+        <div class="field">
+          <label for="q">Search internships</label>
+          <input id="q" name="q" type="search" placeholder="Search by role or skill..." autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="domain">Select Domain</label>
+          <select id="domain" name="domain">
+            <option value="all">All domains</option>
+          </select>
+        </div>
+
+        <fieldset class="field mode-field">
+          <legend>Work Mode</legend>
+          <div class="radio-group">
+            <label><input type="radio" name="mode" value="all" checked> Any</label>
+            <label><input type="radio" name="mode" value="Remote"> Remote</label>
+            <label><input type="radio" name="mode" value="Hybrid"> Hybrid</label>
+            <label><input type="radio" name="mode" value="On-site"> On-site</label>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <div class="results-header">
+      <h2>Available Internships</h2>
+      <p id="count" class="count" aria-live="polite"></p>
+    </div>
+
+    <section id="results" aria-labelledby="results-heading" tabindex="-1">
+      <h2 id="results-heading" class="visually-hidden">Internship Results</h2>
+      <div id="state" class="state" role="status" aria-live="polite" hidden></div>
+      <ul id="list" class="cards"></ul>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <li class="card">
+      <div class="card-top">
+        <span class="card-domain"></span>
+        <span class="card-mode"></span>
+      </div>
+
+      <h3 class="card-title"></h3>
+      <p class="card-location"></p>
+
+      <h4>Required Skills</h4>
+      <ul class="card-skills"></ul>
+
+      <div class="card-info">
+        <p class="card-openings"></p>
+        <p class="card-apply-by"></p>
+      </div>
+
+      <button type="button" class="details-btn">View details</button>
+    </li>
+  </template>
+
+  <dialog id="details" class="details-dialog">
+    <div class="dialog-content">
+      <button type="button" class="close-btn" aria-label="Close dialog">×</button>
+      <h2 id="details-title"></h2>
+      <div id="details-body"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>© 2026 Tarang Learning Collective. Internship Board Practice Project.</p>
+  </footer>
+
+  <script src="filter.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const dialog = document.getElementById('details');
+    document.querySelector('.close-btn').addEventListener('click', () => {
+      dialog.close();
+    });
+  </script>
+</body>
+</html>
